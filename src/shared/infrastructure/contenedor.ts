@@ -22,6 +22,14 @@ import {
   ImportarAvisosDeTexto, ImportarMovimientos,
 } from "@/importacion-bancaria/application/importar-movimientos";
 import { ImportarArchivoCsv } from "@/importacion-bancaria/application/importar-archivo-csv";
+import { SincronizarCorreo } from "@/importacion-bancaria/application/sincronizar-correo";
+import { SincronizarHoja } from "@/importacion-bancaria/application/sincronizar-hoja";
+import { AccesoCuentaDeServicio, credencialesDeEntorno } from "@/importacion-bancaria/infrastructure/google/cuenta-servicio";
+import { LectorHojaGoogle } from "@/importacion-bancaria/infrastructure/google/lector-hoja-google";
+import { PostgresRegistroDeHoja } from "@/importacion-bancaria/infrastructure/postgres-hoja";
+import { BuzonGmail } from "@/importacion-bancaria/infrastructure/gmail/buzon-gmail";
+import { ConexionGmail } from "@/importacion-bancaria/infrastructure/gmail/conexion-gmail";
+import { PostgresConexionCorreo, PostgresRegistroDeCorreos } from "@/importacion-bancaria/infrastructure/postgres-correo";
 import type { OrigenMovimiento } from "@/movimientos/domain/movimiento";
 import { PostgresSupuestosMudanzaRepository } from "@/plan-mudanza/infrastructure/postgres-supuestos-repository";
 import { AhorrosDesdeMeses } from "@/plan-mudanza/infrastructure/ahorros-desde-meses";
@@ -50,6 +58,20 @@ export function contenedor() {
   const obtenerPlanMudanza = new ObtenerPlanMudanza(supuestos, new AhorrosDesdeMeses(listarMeses));
   const importar = (origen: OrigenMovimiento) =>
     new ImportarMovimientos(movimientos, new ContextoDesdePlan(planes), origen);
+  const conexionGmail = new ConexionGmail(new PostgresConexionCorreo(pool));
+  const registroCorreos = new PostgresRegistroDeCorreos(pool);
+  const registroHoja = new PostgresRegistroDeHoja(pool);
+  const credencialesHoja = credencialesDeEntorno();
+  const accesoHoja = credencialesHoja
+    ? new AccesoCuentaDeServicio(credencialesHoja, "https://www.googleapis.com/auth/spreadsheets.readonly")
+    : null;
+  const hoja = {
+    id: process.env.HOJA_ID?.trim() || null,
+    pestana: process.env.HOJA_PESTANA?.trim() || "Movimientos",
+    emailCuenta: accesoHoja?.email ?? null,
+    configurada: Boolean(accesoHoja && process.env.HOJA_ID?.trim()),
+    credencialesInvalidas: Boolean(process.env.HOJA_CREDENCIALES_B64?.trim()) && !accesoHoja,
+  };
 
   return {
     reloj,
@@ -60,6 +82,16 @@ export function contenedor() {
     importarMovimientos: importar,
     importarAvisos: () => new ImportarAvisosDeTexto(importar("interbank")),
     importarCsv: () => new ImportarArchivoCsv(importar("csv")),
+    conexionGmail,
+    registroCorreos,
+    hoja,
+    registroHoja,
+    /** null si falta HOJA_ID o HOJA_CREDENCIALES_B64. */
+    sincronizarHoja: () =>
+      hoja.configurada && accesoHoja
+        ? new SincronizarHoja(new LectorHojaGoogle(hoja.id!, hoja.pestana, accesoHoja.obtener), registroHoja, new ImportarArchivoCsv(importar("hoja")))
+        : null,
+    sincronizarCorreo: () => new SincronizarCorreo(new BuzonGmail(conexionGmail.obtenerAcceso), registroCorreos, importar("interbank")),
     listarMeses,
     obtenerMes: new ObtenerMes(planes, calcularMes),
     obtenerMesActual,

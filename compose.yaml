@@ -32,8 +32,34 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-finanzas}:${POSTGRES_PASSWORD:-finanzas}@db:5432/${POSTGRES_DB:-finanzas}
       API_TOKEN: ${API_TOKEN:-}
+      # Lectura de la hoja de Google (ver docs/hoja.md)
+      HOJA_ID: ${HOJA_ID:-}
+      HOJA_PESTANA: ${HOJA_PESTANA:-Movimientos}
+      HOJA_CREDENCIALES_B64: ${HOJA_CREDENCIALES_B64:-}
+      # Lectura de Gmail, opcional (ver docs/gmail.md)
+      GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}
+      GMAIL_CLIENT_SECRET: ${GMAIL_CLIENT_SECRET:-}
+      CLAVE_TOKENS: ${CLAVE_TOKENS:-}
+      SINCRONIZAR_CADA_MIN: ${SINCRONIZAR_CADA_MIN:-15}
     ports:
       - "${APP_PORT:-3000}:3000"
+
+  # Cada pocos minutos le pide a la app que traiga lo nuevo de la hoja (y de Gmail si FUENTES lo incluye)
+  sincronizador:
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      APP_URL: http://app:3000
+      FUENTES: ${FUENTES:-hoja}
+      API_TOKEN: ${API_TOKEN:-}
+      SINCRONIZAR_CADA_MIN: ${SINCRONIZAR_CADA_MIN:-15}
+    healthcheck:
+      disable: true
+    command: ["node", "scripts/sincronizar.mjs"]
 
   # Desarrollo con recarga en caliente: docker compose --profile dev up app-dev
   app-dev:

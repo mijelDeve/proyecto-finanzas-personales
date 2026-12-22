@@ -11,6 +11,14 @@ export interface AvisoReconocido {
   moneda: "PEN" | "USD";
   fecha: FechaISO;
   hora: string;
+  /** Aclaración para la nota del movimiento (p. ej. si se usó la hora de llegada del correo). */
+  nota?: string;
+}
+
+/** Fecha y hora de llegada del correo (en Lima), por si el aviso no las trae. */
+export interface MomentoDeRespaldo {
+  fecha: FechaISO;
+  hora: string;
 }
 
 export type ResultadoAnalisis =
@@ -99,7 +107,7 @@ function buscarHora(texto: string): string | null {
  * Cuentan: "realizaste un consumo con tu Tarjeta…" y "Constancia de Pago Plin TC".
  * No cuentan: "Constancia de pago" (pago de la tarjeta), estados de cuenta, promociones, encuestas.
  */
-export function analizarAviso(texto: string): ResultadoAnalisis {
+export function analizarAviso(texto: string, respaldo?: MomentoDeRespaldo): ResultadoAnalisis {
   const plano = texto.replace(/\r\n?/g, "\n");
   const esPlin = /pago\s+plin|plin\s+tc|plin\s+con\s+(tu\s+)?tarjeta/i.test(plano);
   const esConsumo = /realizaste\s+un\s+consumo|consumo\s+con\s+tu\s+tarjeta/i.test(plano);
@@ -117,8 +125,12 @@ export function analizarAviso(texto: string): ResultadoAnalisis {
 
   const comercio = buscarComercio(plano, esPlin);
   const monto = buscarMonto(plano);
-  const fecha = buscarFecha(plano);
-  const hora = buscarHora(plano);
+  const fechaDelAviso = buscarFecha(plano);
+  const horaDelAviso = buscarHora(plano);
+  // Regla: se usa la fecha y hora de Lima que dice el aviso; la de llegada solo si el aviso no la trae.
+  const fecha = fechaDelAviso ?? respaldo?.fecha ?? null;
+  const hora = horaDelAviso ?? (fechaDelAviso && fechaDelAviso !== respaldo?.fecha ? null : respaldo?.hora) ?? null;
+  const usoRespaldo = Boolean(respaldo) && (!fechaDelAviso || !horaDelAviso) && Boolean(fecha && hora);
   const faltan = [
     !comercio && (esPlin ? "destinatario" : "comercio"),
     !monto && "monto",
@@ -131,6 +143,14 @@ export function analizarAviso(texto: string): ResultadoAnalisis {
 
   return {
     estado: "reconocido",
-    aviso: { tipo: esPlin ? "Plin con tarjeta" : "Consumo", comercio, monto: monto.monto, moneda: monto.moneda, fecha, hora },
+    aviso: {
+      tipo: esPlin ? "Plin con tarjeta" : "Consumo",
+      comercio,
+      monto: monto.monto,
+      moneda: monto.moneda,
+      fecha,
+      hora,
+      ...(usoRespaldo ? { nota: "Fecha u hora tomada de la llegada del correo" } : {}),
+    },
   };
 }

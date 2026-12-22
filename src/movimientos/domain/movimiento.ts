@@ -15,7 +15,7 @@ export type TipoMovimiento = (typeof TIPOS_MOVIMIENTO)[number];
 /** Tipos que se cargan a la tarjeta de crédito (suman al estado de cuenta). */
 export const TIPOS_DE_TARJETA: readonly TipoMovimiento[] = ["Consumo", "Plin con tarjeta", "Devolución"];
 
-export type OrigenMovimiento = "manual" | "interbank" | "api" | "csv";
+export type OrigenMovimiento = "manual" | "interbank" | "api" | "csv" | "hoja";
 
 export interface Movimiento {
   id: string;

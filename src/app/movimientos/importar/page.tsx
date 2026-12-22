@@ -12,7 +12,7 @@ interface Props {
 }
 
 const MODOS = [
-  { modo: "avisos", etiqueta: "Avisos del banco" },
+  { modo: "avisos", etiqueta: "Pegar avisos" },
   { modo: "csv", etiqueta: "Archivo CSV" },
 ] as const;
 
@@ -27,7 +27,7 @@ export default async function PaginaImportar({ searchParams }: Props) {
         titulo="Importar"
         subtitulo={esCsv ? "Sube tus movimientos en CSV; solo entran los nuevos." : "Pega los correos del banco y se agregan solo los nuevos."}
       />
-      <nav aria-label="Qué importar" className="mb-4 grid grid-cols-2 gap-1 rounded-[14px] bg-hundido p-1">
+      <nav aria-label="Qué importar" className="mb-4 grid grid-cols-3 gap-1 rounded-[14px] bg-hundido p-1">
         {MODOS.map(({ modo, etiqueta }) => {
           const activo = (modo === "csv") === esCsv;
           return (
@@ -42,6 +42,12 @@ export default async function PaginaImportar({ searchParams }: Props) {
             </Link>
           );
         })}
+        <Link
+          href="/movimientos/hoja"
+          className="grid h-10 place-items-center rounded-[10px] text-[14px] font-medium text-tinta-2 transition-colors duration-150 hover:text-tinta"
+        >
+          Hoja de Google
+        </Link>
       </nav>
       {esCsv ? <FormularioCsv /> : <FormularioImportar />}
 

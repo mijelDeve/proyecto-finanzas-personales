@@ -108,7 +108,7 @@ export class ImportarAvisosDeTexto {
   constructor(private readonly importar: ImportarMovimientos) {}
 
   async ejecutar(texto: string): Promise<ResultadoImportacionDeTexto> {
-    const analisis = separarAvisos(texto).map(analizarAviso);
+    const analisis = separarAvisos(texto).map((aviso) => analizarAviso(aviso));
     const entradas = analisis.flatMap((a) => (a.estado === "reconocido" ? [a.aviso] : []));
     const resultado = await this.importar.ejecutar(entradas);
     return { ...resultado, analisis };

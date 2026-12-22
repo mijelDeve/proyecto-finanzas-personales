@@ -25,11 +25,22 @@ Al arrancar, el contenedor aplica las migraciones (`migrations/*.sql`) y crea lo
 | `/` | Mensaje diario | Te queda, por día, te sobraría, tarjeta al corte, alertas, meta de la mudanza, últimos movimientos |
 | `/movimientos` | Movimientos | Lista por día, filtro por mes, búsqueda, agregar / editar / borrar |
 | `/movimientos/importar` | Parte A de la tarea | Pegar avisos de Interbank, o subir un **CSV** con las columnas de Movimientos (vista previa antes de guardar) |
+| `/movimientos/hoja` | Movimientos de la hoja | Trae lo nuevo de la pestaña Movimientos de Google Sheets, leer ahora, filas con problema |
+| `/movimientos/correo` | Parte A, opcional | Leer Gmail directamente (apagado por defecto) |
 | `/meses`, `/meses/[mes]` | Pestañas de mes | Plan editable con recálculo en vivo, tarjeta, pendientes, crear el mes siguiente |
 | `/resumen` | Resumen, Por categoría, Status mensual | Comparativo, ahorro por mes, gasto por categoría |
 | `/mudanza` | Mudanza con 1/2 amigos, Plan mudanza marzo | Escenarios, meta, ahorro mínimo mensual y "¿Vas bien?" |
 
 Convención de la hoja: **azul** = dato que puedes cambiar; **resaltado amarillo** = resultado clave.
+
+## Sincronización automática
+
+El servicio `sincronizador` le pide a la app cada 15 minutos que traiga los movimientos nuevos de
+la pestaña **Movimientos** de la hoja de Google (cuenta de servicio, solo lectura, no vence), sin
+duplicar y respetando el Sí/No de la hoja: [docs/hoja.md](docs/hoja.md).
+
+También puede leer los avisos directamente de Gmail (`FUENTES=hoja,gmail`), pero Google exige
+reconectar cada 7 días si la app no está publicada: [docs/gmail.md](docs/gmail.md).
 
 ## API para la tarea programada
 
@@ -42,6 +53,9 @@ curl -X POST http://localhost:3000/api/movimientos/importar \
   -d '{"movimientos":[{"fecha":"2026-12-20","hora":"12:15","tipo":"Consumo","comercio":"Uber","monto":6.5}]}'
 # o con el texto de los correos: {"avisos": ["Realizaste un consumo..."]}
 # o un CSV (con "simular": true solo revisa, no guarda): {"csv": "fecha,hora,tipo,...", "simular": true}
+
+# Traer lo nuevo de la hoja ahora (lo mismo que hace el sincronizador)
+curl -X POST http://localhost:3000/api/hoja/sincronizar -H "Authorization: Bearer $API_TOKEN"
 
 # Datos del mensaje diario
 curl http://localhost:3000/api/tablero -H "Authorization: Bearer $API_TOKEN"
