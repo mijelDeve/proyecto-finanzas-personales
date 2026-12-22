@@ -1,0 +1,190 @@
+fecha,hora,tipo,comercio,categoria,monto,cuenta_presupuesto,nota
+2026-11-01,05:59,Consumo,Uber Rides,Transporte,15.90,No,Incluido en lo consumido al 7/11
+2026-11-01,06:43,Consumo,Uber Rides,Transporte,8.90,No,Incluido en lo consumido al 7/11
+2026-11-01,07:04,Plin/Yape,Victor Martinez,Transferencias a personas,20.00,No,Incluido en lo consumido al 7/11
+2026-11-01,07:11,Consumo,Uber Rides,Transporte,16.90,No,Incluido en lo consumido al 7/11
+2026-11-01,07:55,Consumo,Hotel Las Heras,Alojamiento,82.00,No,Incluido en lo consumido al 7/11
+2026-11-01,11:14,Consumo,Uber,Transporte,21.50,No,Incluido en lo consumido al 7/11
+2026-11-01,11:36,Consumo,Oxxo Candamo,Tiendas de conveniencia,5.50,No,Incluido en lo consumido al 7/11
+2026-11-01,13:18,Plin/Yape,Giovanna Morote,Transferencias a personas,70.00,No,Incluido en lo consumido al 7/11
+2026-11-01,13:22,Plin/Yape,Luis Zaldivar Cordova,Transferencias a personas,40.00,No,Incluido en lo consumido al 7/11
+2026-11-01,13:53,Consumo,Temu,Compras online,66.49,No,Incluido en lo consumido al 7/11
+2026-11-01,20:11,Consumo,Mass Petit,Supermercado,97.90,No,Incluido en lo consumido al 7/11
+2026-11-01,20:27,Plin/Yape,Giovanna Morote,Transferencias a personas,76.80,No,Incluido en lo consumido al 7/11
+2026-11-02,12:00,Plin/Yape,Giovanna Morote,Transferencias a personas,10.00,No,Incluido en lo consumido al 7/11
+2026-11-02,21:33,Consumo,IZI*Apotek,Salud y farmacia,14.20,No,Incluido en lo consumido al 7/11
+2026-11-02,22:18,Consumo,Tambo Cárdenas,Tiendas de conveniencia,2.99,No,Incluido en lo consumido al 7/11
+2026-11-03,08:37,Plin/Yape,Yaquelin Tolentino Zevallos,Transferencias a personas,25.00,No,Incluido en lo consumido al 7/11
+2026-11-03,11:58,Plin/Yape,Michell Goitia Colina,Transferencias a personas,2.50,No,Incluido en lo consumido al 7/11
+2026-11-03,13:26,Plin/Yape,Michell Colina,Transferencias a personas,3.00,No,Incluido en lo consumido al 7/11
+2026-11-03,14:48,Consumo,Pintos Pet Shop,Mascotas,29.32,No,Incluido en lo consumido al 7/11
+2026-11-03,21:08,Consumo,Servicios GAC,Servicios,80.00,No,Incluido en lo consumido al 7/11
+2026-11-04,13:42,Consumo,Reducto C10,Otros,5.19,No,Incluido en lo consumido al 7/11
+2026-11-04,17:44,Plin/Yape,Michell Colina,Transferencias a personas,2.50,No,Incluido en lo consumido al 7/11
+2026-11-04,22:13,Consumo,Óvalo Gutiérrez (T2108),Tiendas de conveniencia,20.90,No,Incluido en lo consumido al 7/11
+2026-11-05,16:53,Plin/Yape,Michell Colina,Transferencias a personas,3.00,No,Incluido en lo consumido al 7/11
+2026-11-06,11:22,Plin/Yape,Michell Colina,Transferencias a personas,1.50,No,Incluido en lo consumido al 7/11
+2026-11-06,13:26,Plin/Yape,Michell Colina,Transferencias a personas,5.00,No,Incluido en lo consumido al 7/11
+2026-11-06,14:36,Consumo,Apple,Suscripciones,13.90,No,Incluido en lo consumido al 7/11
+2026-11-07,11:24,Plin/Yape,Michell Colina,Transferencias a personas,1.50,No,Incluido en lo consumido al 7/11
+2026-11-07,11:25,Plin/Yape,Michell Colina,Transferencias a personas,1.50,No,Incluido en lo consumido al 7/11
+2026-11-07,18:35,Plin/Yape,Fernando Hurtado,Transferencias a personas,35.00,No,Gasto extra (fuera del presupuesto)
+2026-11-07,19:19,Plin/Yape,Alejandra Castillo Morote,Transferencias a personas,17.00,No,Gasto extra (fuera del presupuesto)
+2026-11-07,20:06,Consumo,Tambo Cárdenas,Cigarros,8.00,No,Gasto extra (fuera del presupuesto)
+2026-11-07,22:26,Consumo,IZI*Apotek,Salud y farmacia,32.00,Sí,
+2026-11-07,22:30,Consumo,Tambo Cárdenas,Tiendas de conveniencia,16.89,Sí,
+2026-11-08,00:10,Consumo,Uber,Transporte,9.90,Sí,
+2026-11-08,00:22,Consumo,Asturias Business SAC (hotel),Alojamiento,60.00,Sí,Hotel Asturias
+2026-11-08,04:39,Consumo,Asturias Business SAC (hotel),Alojamiento,110.00,Sí,Hotel Asturias
+2026-11-08,07:00,Plin/Yape,Ysabel Genoveva Berrocal Nuñez,Transferencias a personas,7.00,Sí,
+2026-11-08,07:12,Consumo,Arenales C2,Otros,4.39,Sí,
+2026-11-08,07:35,Consumo,Uber,Transporte,7.90,Sí,
+2026-11-09,14:06,Consumo,Apple,Suscripciones,26.50,Sí,
+2026-11-09,17:13,Plin/Yape,Michell Colina,Transferencias a personas,1.50,Sí,
+2026-11-09,17:19,Plin/Yape,Rosario Araujo Uceda,Transferencias a personas,6.00,Sí,
+2026-11-11,14:37,Plin/Yape,Rosario Araujo Uceda,Transferencias a personas,3.00,Sí,
+2026-11-11,17:54,Consumo,Uber,Transporte,12.90,Sí,
+2026-11-11,18:02,Plin/Yape,Luis Zaldivar,Transferencias a personas,15.00,Sí,
+2026-11-11,20:21,Consumo,Edo Sushi Bar,Comida,75.00,Sí,
+2026-11-11,21:53,Plin/Yape,Coraly Heredia Cristobal,Transferencias a personas,15.00,Sí,
+2026-11-12,10:51,Plin/Yape,Alejandra Castillo Morote,Transferencias a personas,25.00,Sí,
+2026-11-12,23:12,Consumo,Grifos Go,Otros,20.00,Sí,
+2026-11-12,23:18,Consumo,Grifos Go,Otros,20.00,Sí,
+2026-11-12,23:36,Consumo,Oxxo Candamo,Tiendas de conveniencia,11.09,Sí,
+2026-11-13,13:41,Consumo,Tottus Miraflores,Supermercado,4.50,Sí,
+2026-11-13,20:19,Consumo,Canada C4,Otros,9.29,Sí,
+2026-11-13,23:56,Consumo,Openpay*Chifa Asia Linl,Comida,30.00,Sí,
+2026-11-14,15:31,Consumo,Oxxo Petit,Tiendas de conveniencia,7.49,Sí,
+2026-11-14,17:33,Plin/Yape,Aldo Rojas Marreros,Transferencias a personas,15.00,Sí,
+2026-11-14,17:45,Consumo,Subway,Comida,39.60,Sí,
+2026-11-14,20:08,Consumo,Uber,Transporte,37.90,Sí,
+2026-11-14,23:08,Consumo,The Roofest,Comida,89.00,Sí,
+2026-11-15,00:52,Consumo,Break Lounge Cafe,Comida,113.00,Sí,
+2026-11-15,00:54,Consumo,Uber,Transporte,7.90,Sí,
+2026-11-15,01:03,Consumo,Uber,Transporte,25.90,Sí,
+2026-11-15,01:36,Consumo,Oxxo Villar,Tiendas de conveniencia,10.40,Sí,
+2026-11-16,11:53,Plin/Yape,Carolina Fernandez Ruiz,Transferencias a personas,4.00,Sí,
+2026-11-18,13:24,Plin/Yape,Michell Colina,Transferencias a personas,1.50,Sí,
+2026-11-19,20:56,Consumo,Plaza Vea Risso,Supermercado,20.90,Sí,
+2026-11-21,11:22,Plin/Yape,Michell Colina,Transferencias a personas,1.50,Sí,
+2026-11-21,12:19,Plin/Yape,Michell Colina,Transferencias a personas,1.30,Sí,
+2026-11-22,11:32,Consumo,Tambo Cárdenas,Tiendas de conveniencia,8.00,Sí,
+2026-11-22,11:57,Plin/Yape,Jonathan Zapata Huilca,Transferencias a personas,3.00,Sí,
+2026-11-22,12:06,Consumo,Distribuidora Agro Suni,Otros,30.00,Sí,
+2026-11-22,12:58,Consumo,Distribuidora Agro Suni,Otros,102.00,Sí,
+2026-11-22,13:49,Consumo,Inin,Mascotas,169.50,Sí,Comida antialérgica de la gata
+2026-11-23,13:20,Plin/Yape,Michell Colina,Transferencias a personas,2.80,Sí,
+2026-11-23,15:04,Plin/Yape,Michell Colina,Transferencias a personas,1.01,Sí,
+2026-11-25,11:55,Plin/Yape,Michell Colina,Transferencias a personas,12.44,Sí,
+2026-11-25,16:36,Plin/Yape,Michell Colina,Transferencias a personas,3.00,Sí,
+2026-11-25,18:03,Plin/Yape,Michell Colina,Transferencias a personas,2.00,Sí,
+2026-11-26,11:13,Plin/Yape,Michell Colina,Transferencias a personas,1.50,Sí,
+2026-11-26,19:30,Plin/Yape,Alejandra Castillo Morote,Otros,365.00,Sí,Fixie S/ 325 + S/ 40 para manubrio y pasajes
+2026-11-27,21:56,Consumo,San Eugenio C8,Otros,6.28,Sí,
+2026-11-28,08:53,Consumo,Claro (recibo de teléfono),Servicios,39.95,No,Pago fijo: teléfono (pagado con la tarjeta; entra al estado de cuenta de enero)
+2026-11-28,11:24,Plin/Yape,Michell Colina,Transferencias a personas,2.50,Sí,
+2026-11-28,21:19,Plin/Yape,Alejandra Castillo Morote,Transferencias a personas,30.00,Sí,Cuenta para el presupuesto de diciembre
+2026-11-28,22:18,Consumo,Arequipa C14,Otros,6.80,Sí,
+2026-11-28,22:34,Consumo,Uber,Transporte,12.90,Sí,
+2026-11-29,01:25,Consumo,Inkanto Minimarket 24H,Tiendas de conveniencia,17.80,Sí,
+2026-11-29,11:21,Plin/Yape,Nila Mercedes Condor Usedo,Transferencias a personas,10.00,Sí,
+2026-11-29,11:25,Plin/Yape,Jose Vergara Villanueva,Transferencias a personas,45.00,Sí,
+2026-11-29,19:05,Consumo,Uber,Transporte,6.30,Sí,
+2026-11-29,23:05,Consumo,Uber,Transporte,22.90,No,Retención de un pedido que no se completó (el viaje real fue el de S/ 27). Interbank ya la liberó
+2026-11-29,23:21,Consumo,Uber,Transporte,33.90,No,Viaje cancelado; no se cuenta
+2026-11-29,23:26,Consumo,Rapyd Uber,Transporte,48.90,No,Viaje cancelado; no se cuenta
+2026-11-29,23:28,Consumo,Uber,Transporte,26.90,No,Viaje cancelado; no se cuenta
+2026-11-30,00:06,Consumo,DLC*Uber Rides,Transporte,27.00,Sí,Pago recurrente según Interbank
+2026-11-30,20:04,Consumo,Tambo Cárdenas,Tiendas de conveniencia,25.69,Sí,
+2026-12-01,14:47,Plin/Yape,Alex Loayza,Transferencias a personas,2.50,Sí,
+2026-12-03,07:28,Plin/Yape,Zahir Duran,Transferencias a personas,10.00,Sí,
+2026-12-03,13:42,Consumo,Reducto C10,Otros,21.99,Sí,
+2026-12-03,15:50,Plin/Yape,Michell A Goitia C,Transferencias a personas,2.00,Sí,Desde tu cuenta sueldo
+2026-12-03,21:41,Consumo,Grifos Go,Otros,26.09,Sí,
+2026-12-03,23:30,Plin/Yape,Marcela Huapaya M,Transferencias a personas,76.00,Sí,Desde tu cuenta sueldo
+2026-12-04,01:16,Consumo,WIN Internet (recibo del 28/11),Servicios,103.55,No,Pago fijo: internet de noviembre (pagado con la tarjeta; entra al estado de cuenta del 20/01)
+2026-12-04,09:06,Consumo,Estación Reducto Market,Otros,10.10,Sí,
+2026-12-04,09:33,Plin/Yape,Antonio Rivas Galindo,Transferencias a personas,43.50,Sí,Cancha: S/ 47.50 menos S/ 4 de Huapaya
+2026-12-04,09:39,Plin/Yape,Rodrigo Reyes Cordova,Transferencias a personas,34.30,Sí,S/ 38.30 menos S/ 4 de Huapaya
+2026-12-04,09:43,Plin/Yape,Luis Zaldivar,Suscripciones,11.00,No,Pago fijo: Apple (S/ 15 menos S/ 4 de Huapaya). Ya está en los pagos fijos de diciembre
+2026-12-04,09:45,Plin/Yape,Julio Aparicio Espinoza,Transferencias a personas,21.00,Sí,S/ 25 menos S/ 4 de Huapaya
+2026-12-04,,Devolución,Devolución del Yape a Marcela Huapaya,Transferencias a personas,-36.00,Sí,"Recibido: S/ 20 de una persona + S/ 4 de cada una de las otras 4. Antonio, Rodrigo, Luis y Julio ya te descontaron su parte"
+2026-12-04,20:16,Plin/Yape,ED*** GO*** RI***,Regalo,70.00,No,"Regalo para Marcelo (ya contado en Diciembre, gastos extra)"
+2026-12-04,22:22,Consumo,IZI*Apotek,Salud y farmacia,14.20,Sí,
+2026-12-04,22:22,Consumo,Uber,Transporte,33.90,Sí,
+2026-12-04,23:30,Plin/Yape,Nelson Cueva F,Transferencias a personas,33.00,Sí,Desde tu cuenta sueldo
+2026-12-05,00:07,Consumo,Uber,Transporte,6.90,Sí,
+2026-12-05,00:17,Consumo,Hotel Asturias (Inversiones Casam Astur),Alojamiento,60.00,Sí,Confirmado por ti: Hotel Asturias
+2026-12-05,02:53,Consumo,Uber,Transporte,6.90,Sí,
+2026-12-05,03:03,Consumo,Rústica,Comida,63.70,Sí,
+2026-12-05,03:33,Consumo,Uber,Transporte,24.90,Sí,
+2026-12-05,,Gasto,Gasto con lo que te devolvieron de Huapaya,Otros,37.00,Sí,"Dato tuyo: lo pagaste con la plata que te devolvieron, no con Interbank"
+2026-12-05,10:15,Plin con tarjeta,Giovanna Morote Calderon,Mascota,180.00,No,"Antibióticos de la gata (ya contados en Diciembre, gastos extra)"
+2026-12-05,11:18,Consumo,Tambo Circunvalación,Comida,3.79,Sí,
+2026-12-05,16:24,Plin/Yape,Servicios I Crisan S,Transferencias a personas,2.00,Sí,Desde tu cuenta sueldo
+2026-12-05,19:10,Consumo,Tambo Cárdenas,Comida,3.50,Sí,
+2026-12-05,20:20,Pago de tarjeta,Pago parte en dólares (US$ 9.14),Pago de deuda,,No,Desde tu cuenta sueldo. Con esto la tarjeta de noviembre queda en 0
+2026-12-06,11:43,Consumo,Villavicencio C7,Comida,2.90,Sí,
+2026-12-06,12:00,Plin con tarjeta,Giuliana Sanchez,Transferencias a personas,1.50,Sí,
+2026-12-06,14:23,Consumo,Mass,Comida,3.00,Sí,
+2026-12-06,23:48,Consumo,Oxxo Mirtos,Comida,12.49,Sí,
+2026-12-07,08:15,Plin con tarjeta,Giovanna Morote Calderon,Mascota,30.00,Sí,Confirmado por ti: cuenta para el presupuesto del mes
+2026-12-07,15:39,Plin con tarjeta,AN*** RI*** GA*** (¿Antonio Rivas?),Transferencias a personas,10.63,Sí,Confirmado por ti: cuenta para el presupuesto del mes
+2026-12-07,15:40,Plin con tarjeta,Luis Zaldivar,Transferencias a personas,10.00,Sí,Confirmado por ti: cuenta para el presupuesto del mes
+2026-12-07,,Ajuste,Cargo en la tarjeta sin identificar (ya no aplica),Otros,89.54,No,"Ya no aplica: el 8/12 Interbank muestra S/ 1,074.56, que cuadra exacto con los correos. Eran retenciones de Uber que ya se liberaron"
+2026-12-07,15:50,Plin/Yape,Miguel A Castillo M (a tu propio Yape),Transferencia propia,3.31,No,Desde tu cuenta sueldo a tu Yape. No es gasto
+2026-12-07,17:24,Plin con tarjeta,Michell Goitia Colina,Transferencias a personas,3.00,Sí,
+2026-12-08,07:21,Consumo,Grifos Go,Otros,10.00,Sí,
+2026-12-08,08:42,Consumo,SA ES Marbella Listo,Otros,9.00,Sí,
+2026-12-08,12:37,Consumo,Sodimac Lima Centro,Otros,2.90,Sí,Emergencia del 8/12
+2026-12-08,14:55,Consumo,Sodimac Lima Centro,Otros,32.90,Sí,Emergencia del 8/12
+2026-12-08,15:54,Plin con tarjeta,Elsa Quispe Choquepuma,Transferencias a personas,175.00,Sí,Emergencia del 8/12
+2026-12-08,16:48,Consumo,Arenales C10,Otros,2.90,Sí,Emergencia del 8/12
+2026-12-08,19:11,Plin con tarjeta,Quisal Perú SAC,Otros,15.00,Sí,Emergencia del 8/12
+2026-12-09,08:28,Plin con tarjeta,Marcelo Arrunategui Zeta,Transferencias a personas,15.00,Sí,
+2026-12-09,19:20,Plin/Yape,Yapeo con QR (BCP),Transferencias a personas,13.00,No,Plata que te regalaron (dato tuyo). No cuenta como gasto
+2026-12-09,19:52,Consumo,Tambo Saco,Tiendas de conveniencia,16.69,Sí,
+2026-12-09,20:42,Consumo,Oxxo Larrabure,Tiendas de conveniencia,8.99,Sí,
+2026-12-09,20:45,Consumo,Oxxo Larrabure,Tiendas de conveniencia,2.00,Sí,
+2026-12-11,00:04,Consumo,IZI*Apotek,Salud y farmacia,4.30,Sí,
+2026-12-11,14:14,Consumo,Estación Reducto Market,Otros,5.70,Sí,
+2026-12-11,14:35,Plin/Yape,Alex Loayza,Transferencias a personas,5.50,Sí,
+2026-12-11,16:18,Plin/Yape,Aldo Rojas Marreros,Transferencias a personas,5.70,Sí,
+2026-12-12,19:18,Plin/Yape,Ceila Rojas Castillo,Transferencias a personas,20.00,Sí,
+2026-12-13,00:10,Consumo,Oxxo Calderón,Tiendas de conveniencia,7.99,Sí,
+2026-12-13,00:26,Consumo,Oxxo Calderón,Tiendas de conveniencia,4.90,Sí,
+2026-12-13,16:44,Consumo,Tiendas de Ahorro 3A TE,Otros,5.90,Sí,
+2026-12-13,18:42,Consumo,Izaguirre C7,Otros,4.89,Sí,
+2026-12-13,20:33,Consumo,Consorcio de Royal VIP,Otros,51.00,Sí,
+2026-12-13,23:11,Consumo,Little Caesars (Los Héroes),Comida,33.40,Sí,
+2026-12-13,23:44,Consumo,Uber,Transporte,21.90,Sí,
+2026-12-14,15:05,Plin/Yape,Michell Colina,Transferencias a personas,2.50,Sí,
+2026-12-14,18:09,Plin/Yape,Alex Loayza,Transferencias a personas,3.00,Sí,
+2026-12-15,20:48,Plin/Yape,Fernando Hurtado,Transferencias a personas,15.00,Sí,
+2026-12-16,13:11,Plin/Yape,Carolina Fernandez Ruiz,Transferencias a personas,5.00,Sí,
+2026-12-16,15:44,Plin/Yape,Miguel A Castillo M (a tu propio Yape),Transferencia propia,454.17,No,Desde tu cuenta sueldo a tu Yape. No es gasto
+2026-12-16,21:40,Consumo,Tiendas de Ahorro 3A TE,Otros,7.20,Sí,
+2026-12-17,10:24,Plin/Yape,Michell Colina,Transferencias a personas,2.00,Sí,
+2026-12-17,13:34,Plin/Yape,Alex Loayza,Transferencias a personas,6.50,Sí,
+2026-12-17,18:56,Plin/Yape,Ingrid Hurtado,Transferencias a personas,4.50,Sí,
+2026-12-18,13:14,Plin/Yape,Alex Loayza,Transferencias a personas,5.00,Sí,
+2026-12-18,17:20,Plin/Yape,Michell Colina,Transferencias a personas,2.50,Sí,
+2026-12-18,21:36,Consumo,Tiendas de Ahorro 3A TE,Otros,8.50,Sí,
+2026-12-19,00:59,Consumo,VM*Guiligan,Otros,22.90,Sí,
+2026-12-19,01:38,Consumo,Oxxo Villar,Tiendas de conveniencia,11.20,Sí,
+2026-12-19,10:05,Plin/Yape,Sergio Mayorca,Transferencias a personas,17.60,Sí,
+2026-12-19,10:08,Plin/Yape,Alex Loayza,Transferencias a personas,9.50,Sí,
+2026-12-19,18:42,Consumo,Izaguirre C7,Otros,28.87,Sí,
+2026-12-19,19:03,Consumo,Uber,Transporte,6.50,Sí,
+2026-12-19,19:13,Consumo,Uber,Transporte,14.20,Sí,
+2026-12-19,19:50,Consumo,Victoria's Secret Megaplaza,Otros,174.00,Sí,
+2026-12-19,23:02,Consumo,Break Lounge Cafe,Comida,136.00,Sí,
+2026-12-19,23:39,Consumo,Uber,Transporte,34.90,No,Retención; el viaje real es el DLC*Uber Rides de S/ 35.50 (confirmado por ti)
+2026-12-20,00:29,Consumo,DLC*Uber Rides,Transporte,35.50,Sí,Pago recurrente según Interbank
+2026-12-20,01:06,Consumo,Arequipa C19,Otros,51.99,Sí,
+2026-12-20,02:41,Consumo,Uber,Transporte,63.90,Sí,
+2026-12-20,03:27,Consumo,Consorcio de Royal VIP,Otros,69.00,Sí,
+2026-12-20,11:57,Consumo,Consorcio de Royal VIP,Otros,20.00,Sí,
+2026-12-20,12:06,Consumo,Izaguirre C7,Otros,9.09,Sí,
+2026-12-20,12:09,Consumo,Uber,Transporte,7.70,Sí,
+2026-12-20,12:15,Consumo,Uber,Transporte,6.50,Sí,

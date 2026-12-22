@@ -1,0 +1,66 @@
+name: sistema-finanzas
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finanzas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finanzas}
+      POSTGRES_DB: ${POSTGRES_DB:-finanzas}
+      TZ: America/Lima
+      PGTZ: America/Lima
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Descomenta para conectarte desde tu máquina (psql, DBeaver…)
+    # ports:
+    #   - "5432:5432"
+
+  app:
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-finanzas}:${POSTGRES_PASSWORD:-finanzas}@db:5432/${POSTGRES_DB:-finanzas}
+      API_TOKEN: ${API_TOKEN:-}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+
+  # Desarrollo con recarga en caliente: docker compose --profile dev up app-dev
+  app-dev:
+    build:
+      context: .
+      target: dev
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-finanzas}:${POSTGRES_PASSWORD:-finanzas}@db:5432/${POSTGRES_DB:-finanzas}
+      API_TOKEN: ${API_TOKEN:-dev-token}
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "${APP_DEV_PORT:-3001}:3000"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - /app/.next
+    profiles: ["dev"]
+
+  # Pruebas del dominio y chequeo de tipos: docker compose --profile test run --rm test
+  test:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+
+volumes:
+  datos-postgres:
