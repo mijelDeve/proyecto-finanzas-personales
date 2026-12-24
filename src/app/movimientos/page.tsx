@@ -32,6 +32,16 @@ export default async function PaginaMovimientos({ searchParams }: Props) {
   });
   const movimientos = categoria ? delPeriodo.filter((m) => m.categoria === categoria) : delPeriodo;
   const cuentan = sumar(movimientos.filter((m) => m.cuentaParaPresupuesto).map((m) => m.monto));
+  // Todo lo filtrado, cuente o no para el presupuesto; las devoluciones (negativas) lo reducen
+  const total = sumar(movimientos.map((m) => m.monto));
+  // «Gastado en Transporte · Diciembre 2026», «Gastado · Todos los meses · "uber"»
+  const etiquetaTotal = [
+    categoria ? `Gastado en ${categoria}` : "Gastado",
+    elegido ? elegido.plan.nombre : "Todos los meses",
+    q?.trim() ? `«${q.trim()}»` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   // Solo las categorías con movimientos en el periodo, de la que más suma a la que menos
   const porCategoria = new Map<Categoria, number>();
@@ -62,7 +72,6 @@ export default async function PaginaMovimientos({ searchParams }: Props) {
     <div className="entrada">
       <Encabezado
         titulo="Movimientos"
-        subtitulo={<>{movimientos.length} movimientos · <Monto valor={cuentan} /> cuentan para tu presupuesto</>}
         accion={
           <Link href="/movimientos/importar" className="boton boton-suave boton-chico">
             <Download size={16} aria-hidden /> Importar
@@ -109,6 +118,19 @@ export default async function PaginaMovimientos({ searchParams }: Props) {
           </nav>
         )}
       </div>
+
+      {movimientos.length > 0 && (
+        <section aria-label="Total gastado" className="panel mb-5 px-5 py-4">
+          <p className="text-[14px] text-tinta-2">{etiquetaTotal}</p>
+          <p className="mt-1 text-[30px] font-semibold leading-tight tracking-[-0.02em]">
+            <Monto valor={total} />
+          </p>
+          <p className="mt-1.5 text-[13px] text-tinta-3">
+            {movimientos.length === 1 ? "1 movimiento" : `${movimientos.length} movimientos`} ·{" "}
+            <Monto valor={cuentan} className="text-tinta-2" /> cuentan para tu presupuesto
+          </p>
+        </section>
+      )}
 
       <ListaMovimientos movimientos={movimientos} conBotonAgregar vacio={vacio} />
     </div>
