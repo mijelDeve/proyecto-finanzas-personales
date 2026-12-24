@@ -6,18 +6,10 @@ import { Encabezado } from "@/shared/ui/encabezado";
 import { ChipEstado } from "@/presupuesto-mensual/ui/chip-estado";
 import { BarrasCategoria } from "@/resumen/ui/barras-categoria";
 import { GraficoAhorro } from "@/resumen/ui/grafico-ahorro";
+import { FILAS, StatusMensualTarjetas } from "@/resumen/ui/status-mensual";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Resumen" };
-
-const FILAS = [
-  { campo: "ingresos", etiqueta: "Ingresos", fuerte: false },
-  { campo: "pagosFijosYDeudas", etiqueta: "Pagos fijos, deudas y extras", fuerte: false },
-  { campo: "presupuesto", etiqueta: "Presupuesto para tus cosas", fuerte: false },
-  { campo: "gastado", etiqueta: "Gastado en tus cosas", fuerte: false },
-  { campo: "disponible", etiqueta: "Disponible para tus cosas", fuerte: false },
-  { campo: "teSobra", etiqueta: "Te sobra", fuerte: true },
-] as const;
 
 export default async function PaginaResumen() {
   const c = contenedor();
@@ -48,7 +40,13 @@ export default async function PaginaResumen() {
         <GraficoAhorro columnas={resumen.columnas} />
       </section>
 
-      <section className="panel overflow-hidden">
+      {/* Móvil: una tarjeta por mes. Desde 768 px: la tabla comparativa. */}
+      <section className="md:hidden" aria-labelledby="status-movil">
+        <h2 id="status-movil" className="titulo-seccion mb-2 px-1">Status mensual</h2>
+        <StatusMensualTarjetas columnas={resumen.columnas} total={resumen.total} />
+      </section>
+
+      <section className="panel hidden overflow-hidden md:block">
         <h2 className="titulo-seccion px-5 pb-1 pt-5">Status mensual</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-[14px]">
