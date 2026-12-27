@@ -6,6 +6,7 @@ import { contenedor } from "@/shared/infrastructure/contenedor";
 import { formatearDiaMes } from "@/shared/domain/formato";
 import { Encabezado } from "@/shared/ui/encabezado";
 import { ChipEstado } from "@/presupuesto-mensual/ui/chip-estado";
+import { deudaQueDeja } from "@/presupuesto-mensual/domain/plan-mensual";
 import { FormularioPlan } from "@/presupuesto-mensual/ui/formulario-plan";
 import { Pendientes } from "@/presupuesto-mensual/ui/pendientes";
 
@@ -24,10 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaMes({ params }: Props) {
   const { slug } = await params;
   const c = contenedor();
-  const mes = await c.obtenerMes.ejecutar(slug);
+  const meses = await c.listarMeses.ejecutar();
+  const indice = meses.findIndex((m) => m.plan.slug === slug);
+  const mes = meses[indice];
   if (!mes) notFound();
+  const anterior = meses[indice - 1] ?? null;
   const pendientes = await c.pendientes.listar(mes.plan.id);
-  const { plan, resultado } = mes;
+  const { plan, resultado, ciclo, gastos } = mes;
 
   return (
     <div>
@@ -49,8 +53,9 @@ export default async function PaginaMes({ params }: Props) {
       <FormularioPlan
         key={`${plan.id}-${plan.inicioPeriodo}-${plan.finPeriodo}-${plan.tarjeta.gastosDesde}-${plan.tarjeta.fechaCorte}`}
         plan={plan}
-        gastado={resultado.gastado}
-        gastosNuevosTarjeta={resultado.tarjeta.gastosNuevos}
+        datos={{ ...gastos, deudaArrastrada: anterior ? deudaQueDeja(anterior.resultado) : 0 }}
+        ciclo={ciclo}
+        nombreAnterior={anterior?.plan.nombre ?? null}
         hoy={c.reloj.hoy()}
       />
       <div className="mt-4 md:max-w-[calc(100%-356px)]">

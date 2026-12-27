@@ -25,7 +25,7 @@ export default async function Inicio() {
     );
   }
 
-  const { plan, resultado: r } = mes;
+  const { plan, resultado: r, ciclo } = mes;
   const pasado = r.teQueda < 0;
 
   return (
@@ -73,7 +73,7 @@ export default async function Inicio() {
         <Link href={`/meses/${plan.slug}#tarjeta`} className="panel presionable block p-4">
           <CreditCard size={18} className="text-tinta-3" aria-hidden />
           <p className="mt-3 text-[13px] text-tinta-2">
-            Tarjeta{plan.tarjeta.fechaCorte ? ` · corte ${formatearDiaMes(plan.tarjeta.fechaCorte)}` : ""}
+            Tarjeta · corte {formatearDiaMes(ciclo.hasta)}
           </p>
           <p className="cifra mt-0.5 text-[20px] font-semibold tracking-tight">{formatearSoles(r.tarjeta.total)}</p>
         </Link>

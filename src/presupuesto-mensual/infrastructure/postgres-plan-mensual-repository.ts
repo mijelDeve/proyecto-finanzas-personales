@@ -9,7 +9,7 @@ import type { PendienteRepository, PlanMensualRepository } from "../domain/plan-
 interface FilaMes {
   id: string; slug: string; nombre: string; anio: number; mes: number;
   inicio_periodo: string; fin_periodo: string; sueldo: number; otros_ingresos: number;
-  pasajes_costo_dia: number; pasajes_dias: number; deuda_anterior: number; gasto_estimado: number;
+  pasajes_costo_dia: number; pasajes_dias: number; deuda_anterior: number | null; gasto_estimado: number;
   gastos_extra: number; tarjeta_consumido: number; tarjeta_gastos_desde: string | null;
   tarjeta_fecha_corte: string | null; ahorro_real: number | null; notas: string;
 }

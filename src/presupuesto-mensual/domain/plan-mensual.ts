@@ -18,6 +18,7 @@ export interface EstadoTarjeta {
   consumidoSegunBanco: number;
   /** Desde qué fecha se suman los gastos nuevos (el día siguiente al que miraste la app). */
   gastosDesde: FechaISO | null;
+  /** Vacío = el día de corte configurado. */
   fechaCorte: FechaISO | null;
 }
 
@@ -34,7 +35,8 @@ export interface PlanMensual {
   pagosFijos: PagoFijo[];
   pasajesCostoDia: number;
   pasajesDias: number;
-  deudaAnterior: number;
+  /** Vacío = lo que el mes anterior dejó en negativo. Un número (incluso 0) manda sobre el cálculo. */
+  deudaAnterior: number | null;
   gastoEstimado: number;
   gastosExtra: number;
   tarjeta: EstadoTarjeta;
@@ -58,17 +60,28 @@ export interface ResultadoPlan {
   puedesGastarPorDia: number;
   porcentajeGastado: number;
   estado: EstadoMes;
-  tarjeta: { consumido: number; gastosNuevos: number; total: number };
+  /** La deuda que se resta en este mes: la escrita a mano o la que dejó el mes anterior. */
+  deudaAnterior: number;
+  deudaEsManual: boolean;
+  /** Deuda de la tarjeta al corte. Se muestra, pero no baja "Te sobraría": esas compras ya cuentan como gasto. */
+  tarjeta: { consumido: number; gastosNuevos: number; total: number; esAutomatica: boolean };
   efectivoTrasPagos: number;
   ahorroDelMes: number;
   ahorroEsReal: boolean;
 }
 
-export interface DatosCalculados {
+export interface GastosDelMes {
   /** SUMIFS de Movimientos en el periodo con "Sí". */
   gastado: number;
   /** Cargos a la tarjeta desde `gastosDesde` hasta el corte. */
   gastosNuevosTarjeta: number;
+  /** Todos los cargos a la tarjeta entre el corte anterior y el de este mes. */
+  gastosDelCiclo: number;
+}
+
+export interface DatosCalculados extends GastosDelMes {
+  /** Lo que el mes anterior dejó en negativo (0 si cerró bien). */
+  deudaArrastrada: number;
 }
 
 export class PlanInvalido extends Error {
@@ -92,20 +105,26 @@ export function calcularPlan(plan: PlanMensual, datos: DatosCalculados, hoy: Fec
   const totalPagosFijos = redondear(pagosFijosSinPasajes + pasajesDelMes); // B20
   const gastado = redondear(datos.gastado); // B37
   const gastoMensualAplicado = Math.max(plan.gastoEstimado, gastado); // B31
+  const deudaEsManual = plan.deudaAnterior !== null;
+  const deudaAnterior = redondear(plan.deudaAnterior ?? datos.deudaArrastrada); // B23
   const teSobraria = redondear(
-    totalIngresos - totalPagosFijos - plan.deudaAnterior - gastoMensualAplicado - plan.gastosExtra,
+    totalIngresos - totalPagosFijos - deudaAnterior - gastoMensualAplicado - plan.gastosExtra,
   ); // B32
   const teQueda = redondear(plan.gastoEstimado - gastado); // B38
   const diasQueFaltan = Math.max(0, diasEntre(maxFecha(hoy, plan.inicioPeriodo), plan.finPeriodo) + 1); // B39
   const puedesGastarPorDia = diasQueFaltan === 0 ? 0 : redondear(teQueda / diasQueFaltan); // B40
 
   const consumido = redondear(plan.tarjeta.consumidoSegunBanco);
-  const gastosNuevos = plan.tarjeta.gastosDesde ? redondear(datos.gastosNuevosTarjeta) : 0;
+  // Sin nada copiado del banco, la deuda sale de los movimientos del ciclo.
+  const esAutomatica = consumido === 0 && !plan.tarjeta.gastosDesde;
+  const gastosNuevos = esAutomatica
+    ? redondear(datos.gastosDelCiclo)
+    : plan.tarjeta.gastosDesde ? redondear(datos.gastosNuevosTarjeta) : 0;
   const totalTarjeta = redondear(consumido + gastosNuevos);
 
   // Pagos con el sueldo: ingresos − tarjeta − pagos fijos que no van en la tarjeta − pasajes.
   const fijosFueraDeTarjeta = sumar(plan.pagosFijos.filter((p) => !p.enTarjeta).map((p) => p.monto));
-  const efectivoTrasPagos = redondear(totalIngresos - totalTarjeta - fijosFueraDeTarjeta - pasajesDelMes - plan.deudaAnterior);
+  const efectivoTrasPagos = redondear(totalIngresos - totalTarjeta - fijosFueraDeTarjeta - pasajesDelMes - deudaAnterior);
 
   return {
     totalIngresos,
@@ -120,11 +139,36 @@ export function calcularPlan(plan: PlanMensual, datos: DatosCalculados, hoy: Fec
     puedesGastarPorDia,
     porcentajeGastado: plan.gastoEstimado > 0 ? gastado / plan.gastoEstimado : gastado > 0 ? 1 : 0,
     estado: estadoDelMes(plan, hoy),
-    tarjeta: { consumido, gastosNuevos, total: totalTarjeta },
+    deudaAnterior,
+    deudaEsManual,
+    tarjeta: { consumido, gastosNuevos, total: totalTarjeta, esAutomatica },
     efectivoTrasPagos,
     ahorroDelMes: plan.ahorroReal ?? teSobraria,
     ahorroEsReal: plan.ahorroReal !== null,
   };
+}
+
+export function deudaQueDeja(resultado: Pick<ResultadoPlan, "teSobraria">): number {
+  return resultado.teSobraria < 0 ? redondear(-resultado.teSobraria) : 0;
+}
+
+/**
+ * Calcula los meses en orden: lo que uno deja en negativo es deuda del siguiente.
+ * El negativo que ya pasó al mes siguiente se descuenta del ahorro de este,
+ * para que el ahorro acumulado no lo reste dos veces.
+ */
+export function calcularMeses(meses: readonly { plan: PlanMensual; gastos: GastosDelMes }[], hoy: FechaISO): ResultadoPlan[] {
+  const resultados: ResultadoPlan[] = [];
+  for (const { plan, gastos } of meses) {
+    const anterior = resultados[resultados.length - 1];
+    const deudaArrastrada = anterior ? deudaQueDeja(anterior) : 0;
+    const resultado = calcularPlan(plan, { ...gastos, deudaArrastrada }, hoy);
+    if (anterior && !anterior.ahorroEsReal) {
+      anterior.ahorroDelMes = redondear(anterior.ahorroDelMes + Math.min(deudaArrastrada, resultado.deudaAnterior));
+    }
+    resultados.push(resultado);
+  }
+  return resultados;
 }
 
 export function slugDeMes(anio: number, mes: number): string {
@@ -138,7 +182,7 @@ export function nombreDeMes(anio: number, mes: number): string {
 export function validarPlan(plan: PlanMensual): PlanMensual {
   if (plan.finPeriodo < plan.inicioPeriodo) throw new PlanInvalido("El fin del periodo no puede ser antes del inicio.");
   const montos = [
-    plan.sueldo, plan.otrosIngresos, plan.pasajesCostoDia, plan.deudaAnterior,
+    plan.sueldo, plan.otrosIngresos, plan.pasajesCostoDia, plan.deudaAnterior ?? 0,
     plan.gastoEstimado, plan.gastosExtra, plan.tarjeta.consumidoSegunBanco,
     ...plan.pagosFijos.map((p) => p.monto),
   ];
@@ -160,15 +204,13 @@ export function validarPlan(plan: PlanMensual): PlanMensual {
   };
 }
 
-const DIA_DE_CORTE = 26;
-
 /**
  * "Crear un mes nuevo" (sección 5): duplica el último mes con formato Diciembre,
- * corre el periodo un mes y deja la deuda si el mes anterior terminó negativo.
+ * corre el periodo un mes y deja la deuda en automático (la calcula `calcularMeses`).
  */
 export function crearPlanSiguiente(
   anterior: PlanMensual,
-  resultadoAnterior: Pick<ResultadoPlan, "teSobraria">,
+  diaCorte: number,
   generarId: () => string,
 ): PlanMensual {
   const total = anterior.anio * 12 + anterior.mes; // mes siguiente (base 0 + 1)
@@ -189,10 +231,10 @@ export function crearPlanSiguiente(
     inicioPeriodo,
     finPeriodo,
     otrosIngresos: 0,
-    deudaAnterior: resultadoAnterior.teSobraria < 0 ? redondear(-resultadoAnterior.teSobraria) : 0,
+    deudaAnterior: null,
     gastosExtra: 0,
     pagosFijos: anterior.pagosFijos.map((p) => ({ ...p, id: generarId() })),
-    tarjeta: { consumidoSegunBanco: 0, gastosDesde: null, fechaCorte: crearFecha(anio, mes, DIA_DE_CORTE) },
+    tarjeta: { consumidoSegunBanco: 0, gastosDesde: null, fechaCorte: crearFecha(anio, mes, diaCorte) },
     ahorroReal: null,
     notas: "",
   };

@@ -5,14 +5,17 @@ import { Check, CreditCard, Plus, Trash2 } from "lucide-react";
 import { interpretarMonto } from "@/shared/domain/dinero";
 import { formatearDiaMes, formatearSoles } from "@/shared/domain/formato";
 import { FilaDato } from "@/shared/ui/fila-dato";
-import { calcularPlan, type PlanMensual } from "../domain/plan-mensual";
+import { calcularPlan, type DatosCalculados, type PlanMensual } from "../domain/plan-mensual";
+import type { CicloTarjeta } from "../domain/corte-tarjeta";
 import { guardarPlanAccion, type EstadoGuardado } from "./acciones";
 import { CampoMonto } from "./campo-monto";
 
 interface Props {
   plan: PlanMensual;
-  gastado: number;
-  gastosNuevosTarjeta: number;
+  datos: DatosCalculados;
+  /** Compras que entran en el corte de este mes. */
+  ciclo: CicloTarjeta;
+  nombreAnterior: string | null;
   hoy: string;
 }
 
@@ -39,7 +42,7 @@ function Seccion({ titulo, children, id }: { titulo: string; children: React.Rea
   );
 }
 
-export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Props) {
+export function FormularioPlan({ plan, datos, ciclo, nombreAnterior, hoy }: Props) {
   const [estado, enviar, guardando] = useActionState<EstadoGuardado, FormData>(guardarPlanAccion, { estado: "inicial", marca: 0 });
   const [cambios, setCambios] = useState(false);
 
@@ -50,7 +53,7 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
   );
   const [pasajeDia, setPasajeDia] = useState(texto(plan.pasajesCostoDia));
   const [pasajeDias, setPasajeDias] = useState(texto(plan.pasajesDias));
-  const [deuda, setDeuda] = useState(texto(plan.deudaAnterior));
+  const [deuda, setDeuda] = useState(plan.deudaAnterior === null ? "" : String(plan.deudaAnterior));
   const [estimado, setEstimado] = useState(texto(plan.gastoEstimado));
   const [extras, setExtras] = useState(texto(plan.gastosExtra));
   const [inicio, setInicio] = useState(plan.inicioPeriodo);
@@ -84,7 +87,7 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
       })),
       pasajesCostoDia: numero(pasajeDia),
       pasajesDias: Math.round(numero(pasajeDias)),
-      deudaAnterior: numero(deuda),
+      deudaAnterior: deuda.trim() === "" ? null : numero(deuda),
       gastoEstimado: numero(estimado),
       gastosExtra: numero(extras),
       inicioPeriodo: inicio,
@@ -96,7 +99,7 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
     [plan, sueldo, otros, pagos, pasajeDia, pasajeDias, deuda, estimado, extras, inicio, fin, consumido, desde, corte, ahorroReal, notas],
   );
 
-  const r = calcularPlan(borrador, { gastado, gastosNuevosTarjeta }, hoy);
+  const r = calcularPlan(borrador, datos, hoy);
   const fechasCambiaron = inicio !== plan.inicioPeriodo || fin !== plan.finPeriodo || desde !== (plan.tarjeta.gastosDesde ?? "") || corte !== (plan.tarjeta.fechaCorte ?? "");
 
   const actualizarPago = (i: number, cambio: Partial<PagoEnEdicion>) =>
@@ -113,7 +116,13 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
           <div className="divide-y divide-linea">
             <FilaDato etiqueta="Ingresos" valor={formatearSoles(r.totalIngresos)} />
             <FilaDato etiqueta="(−) Pagos fijos" valor={formatearSoles(r.totalPagosFijos)} />
-            {borrador.deudaAnterior > 0 && <FilaDato etiqueta="(−) Deuda" valor={formatearSoles(borrador.deudaAnterior)} />}
+            {r.deudaAnterior > 0 && (
+              <FilaDato
+                etiqueta="(−) Deuda"
+                nota={r.deudaEsManual ? "La escribiste tú" : `Lo que faltó en ${nombreAnterior}`}
+                valor={formatearSoles(r.deudaAnterior)}
+              />
+            )}
             <FilaDato
               etiqueta="(−) Gasto mensual"
               nota={r.gastado > borrador.gastoEstimado ? "Lo gastado supera lo estimado" : "Lo mayor entre estimado y gastado"}
@@ -210,7 +219,8 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
         <Seccion titulo="Gasto y deuda">
           <div className="grid gap-3 sm:grid-cols-3">
             <CampoMonto id="estimado" etiqueta="Gasto mensual estimado" valor={estimado} alCambiar={editar(setEstimado)} nota="Comida, salidas, compras" />
-            <CampoMonto id="deuda" etiqueta="Deuda del mes anterior" valor={deuda} alCambiar={editar(setDeuda)} />
+            <CampoMonto id="deuda" etiqueta="Deuda del mes anterior" valor={deuda} alCambiar={editar(setDeuda)}
+              siVacio={String(datos.deudaArrastrada)} nota="Vacío = lo que faltó el mes anterior" />
             <CampoMonto id="extras" etiqueta="Gastos extra" valor={extras} alCambiar={editar(setExtras)} nota="No salen del gasto mensual" />
           </div>
         </Seccion>
@@ -238,12 +248,15 @@ export function FormularioPlan({ plan, gastado, gastosNuevosTarjeta, hoy }: Prop
             <div>
               <label htmlFor="corte" className="etiqueta">Fecha de corte</label>
               <input id="corte" type="date" value={corte} onChange={(e) => editar(setCorte)(e.target.value)} className="campo" />
+              <p className="mt-1 text-[12.5px] text-tinta-3">Solo este mes. El día habitual se cambia en Meses.</p>
             </div>
           </div>
           <div className="mt-2 divide-y divide-linea">
             <FilaDato
-              etiqueta="Gastos nuevos hasta el corte"
-              nota={desde ? `Del ${formatearDiaMes(desde)}${corte ? ` al ${formatearDiaMes(corte)}` : ""}` : "Elige desde qué fecha sumar"}
+              etiqueta={r.tarjeta.esAutomatica ? "Compras del ciclo" : "Gastos nuevos hasta el corte"}
+              nota={r.tarjeta.esAutomatica
+                ? `Tus movimientos con tarjeta del ${formatearDiaMes(ciclo.desde)} al ${formatearDiaMes(ciclo.hasta)}`
+                : desde ? `Del ${formatearDiaMes(desde)} al ${formatearDiaMes(corte || ciclo.hasta)}` : "Elige desde qué fecha sumar"}
               valor={formatearSoles(r.tarjeta.gastosNuevos)}
             />
             <FilaDato etiqueta="Total a pagar de la tarjeta" fuerte resaltado valor={formatearSoles(r.tarjeta.total)} />

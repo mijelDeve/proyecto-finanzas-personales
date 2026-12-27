@@ -11,10 +11,12 @@ import {
 import {
   PostgresPendienteRepository, PostgresPlanMensualRepository,
 } from "@/presupuesto-mensual/infrastructure/postgres-plan-mensual-repository";
+import { PostgresConfiguracionTarjetaRepository } from "@/presupuesto-mensual/infrastructure/postgres-configuracion-tarjeta-repository";
 import { GastosDesdeMovimientos } from "@/presupuesto-mensual/infrastructure/gastos-desde-movimientos";
-import { CalcularMes } from "@/presupuesto-mensual/application/calcular-mes";
+import { CalcularMeses } from "@/presupuesto-mensual/application/calcular-mes";
+import { GuardarDiaDeCorte, ObtenerDiaDeCorte } from "@/presupuesto-mensual/application/gestionar-corte";
 import {
-  CrearMesSiguiente, GuardarPlan, ListarMeses, ObtenerMes, ObtenerMesActual,
+  CrearMesSiguiente, GuardarPlan, ListarMeses, ObtenerMesActual,
 } from "@/presupuesto-mensual/application/gestionar-meses";
 import { GestionarPendientes } from "@/presupuesto-mensual/application/gestionar-pendientes";
 import { ContextoDesdePlan } from "@/importacion-bancaria/infrastructure/contexto-desde-plan";
@@ -51,10 +53,11 @@ export function contenedor() {
   const pendientes = new PostgresPendienteRepository(pool);
   const supuestos = new PostgresSupuestosMudanzaRepository(pool);
 
-  const calcularMes = new CalcularMes(new GastosDesdeMovimientos(movimientos), reloj);
-  const listarMeses = new ListarMeses(planes, calcularMes);
+  const configuracionTarjeta = new PostgresConfiguracionTarjetaRepository(pool);
+
+  const calcularMeses = new CalcularMeses(new GastosDesdeMovimientos(movimientos), configuracionTarjeta, reloj);
+  const listarMeses = new ListarMeses(planes, calcularMeses);
   const listarMovimientos = new ListarMovimientos(movimientos);
-  const obtenerMesActual = new ObtenerMesActual(planes, calcularMes, reloj);
   const obtenerPlanMudanza = new ObtenerPlanMudanza(supuestos, new AhorrosDesdeMeses(listarMeses));
   const importar = (origen: OrigenMovimiento) =>
     new ImportarMovimientos(movimientos, new ContextoDesdePlan(planes), origen);
@@ -93,14 +96,15 @@ export function contenedor() {
         : null,
     sincronizarCorreo: () => new SincronizarCorreo(new BuzonGmail(conexionGmail.obtenerAcceso), registroCorreos, importar("interbank")),
     listarMeses,
-    obtenerMes: new ObtenerMes(planes, calcularMes),
-    obtenerMesActual,
+    obtenerMesActual: new ObtenerMesActual(listarMeses, reloj),
     guardarPlan: new GuardarPlan(planes),
-    crearMesSiguiente: new CrearMesSiguiente(planes, calcularMes, randomUUID),
+    crearMesSiguiente: new CrearMesSiguiente(planes, configuracionTarjeta, randomUUID),
+    obtenerDiaDeCorte: new ObtenerDiaDeCorte(configuracionTarjeta),
+    guardarDiaDeCorte: new GuardarDiaDeCorte(configuracionTarjeta, planes, reloj),
     pendientes: new GestionarPendientes(pendientes, randomUUID),
     obtenerPlanMudanza,
     guardarSupuestosMudanza: new GuardarSupuestosMudanza(supuestos),
     construirResumen: new ConstruirResumen(listarMeses, new CategoriasDesdeMovimientos(movimientos)),
-    obtenerTablero: new ObtenerTablero(obtenerMesActual, listarMeses, listarMovimientos, obtenerPlanMudanza, reloj),
+    obtenerTablero: new ObtenerTablero(listarMeses, listarMovimientos, obtenerPlanMudanza, reloj),
   };
 }

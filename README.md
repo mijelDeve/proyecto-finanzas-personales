@@ -27,9 +27,14 @@ Al arrancar, el contenedor aplica las migraciones (`migrations/*.sql`) y crea lo
 | `/movimientos/importar` | Parte A de la tarea | Pegar avisos de Interbank, o subir un **CSV** con las columnas de Movimientos (vista previa antes de guardar) |
 | `/movimientos/hoja` | Movimientos de la hoja | Trae lo nuevo de la pestaña Movimientos de Google Sheets, leer ahora, filas con problema |
 | `/movimientos/correo` | Parte A, opcional | Leer Gmail directamente (apagado por defecto) |
-| `/meses`, `/meses/[mes]` | Pestañas de mes | Plan editable con recálculo en vivo, tarjeta, pendientes, crear el mes siguiente |
+| `/meses`, `/meses/[mes]` | Pestañas de mes | Plan editable con recálculo en vivo, tarjeta, pendientes, crear el mes siguiente, **día de corte** de la tarjeta |
 | `/resumen` | Resumen, Por categoría, Status mensual | Comparativo, ahorro por mes, gasto por categoría |
 | `/mudanza` | Mudanza con 1/2 amigos, Plan mudanza marzo | Escenarios, meta, ahorro mínimo mensual y "¿Vas bien?" |
+
+**Corte y deuda.** El día de corte se cambia en `/meses` (mueve los meses que aún no cierran, salvo los que tengan una fecha puesta a mano). Cada mes muestra dos deudas:
+
+- **Tarjeta al corte**: lo copiado de Interbank más los gastos nuevos; si no copiaste nada, tus movimientos con tarjeta entre el corte anterior y el de ese mes. No baja "Te sobraría" (esas compras ya cuentan como gasto), pero sí "Te queda en efectivo".
+- **Deuda del mes anterior**: si un mes termina en negativo, pasa sola al siguiente y se resta. Si escribes un monto (incluso 0), manda ese.
 
 Convención de la hoja: **azul** = dato que puedes cambiar; **resaltado amarillo** = resultado clave.
 

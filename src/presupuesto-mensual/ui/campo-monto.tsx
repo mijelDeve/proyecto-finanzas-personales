@@ -8,10 +8,12 @@ interface Props {
   nota?: string;
   sufijo?: string;
   entero?: boolean;
+  /** Lo que se usa si se deja vacío. */
+  siVacio?: string;
 }
 
 /** Dato editable (azul). Se guarda como texto para permitir escribir "12," o "1,2". */
-export function CampoMonto({ id, etiqueta, valor, alCambiar, nota, sufijo = "S/", entero }: Props) {
+export function CampoMonto({ id, etiqueta, valor, alCambiar, nota, sufijo = "S/", entero, siVacio = "0" }: Props) {
   return (
     <div>
       <label htmlFor={id} className="etiqueta">{etiqueta}</label>
@@ -21,7 +23,7 @@ export function CampoMonto({ id, etiqueta, valor, alCambiar, nota, sufijo = "S/"
           inputMode={entero ? "numeric" : "decimal"}
           autoComplete="off"
           value={valor}
-          placeholder="0"
+          placeholder={siVacio}
           onChange={(e) => alCambiar(e.target.value)}
           onFocus={(e) => e.currentTarget.select()}
           className="campo pr-12 text-right"

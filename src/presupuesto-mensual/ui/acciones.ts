@@ -30,7 +30,7 @@ const esquemaPlan = z.object({
   })).max(40),
   pasajesCostoDia: z.number(),
   pasajesDias: z.number().int(),
-  deudaAnterior: z.number(),
+  deudaAnterior: z.number().nullable(),
   gastoEstimado: z.number(),
   gastosExtra: z.number(),
   tarjeta: z.object({ consumidoSegunBanco: z.number(), gastosDesde: fechaOpcional, fechaCorte: fechaOpcional }),
@@ -73,6 +73,19 @@ export async function guardarPlanAccion(_: EstadoGuardado, formData: FormData): 
   }
   refrescar();
   return { estado: "ok", mensaje: "Guardado", marca: Date.now() };
+}
+
+export async function guardarDiaDeCorteAccion(_: EstadoGuardado, formData: FormData): Promise<EstadoGuardado> {
+  const texto = String(formData.get("diaCorte") ?? "").trim();
+  try {
+    const movidos = await contenedor().guardarDiaDeCorte.ejecutar(texto === "" ? NaN : Number(texto));
+    refrescar();
+    const detalle = movidos === 0 ? "" : movidos === 1 ? " Se movió el corte de 1 mes." : ` Se movió el corte de ${movidos} meses.`;
+    return { estado: "ok", mensaje: `Guardado.${detalle}`, marca: Date.now() };
+  } catch (error) {
+    if (error instanceof PlanInvalido) return { estado: "error", mensaje: error.message, marca: Date.now() };
+    throw error;
+  }
 }
 
 export async function crearMesSiguienteAccion(): Promise<void> {

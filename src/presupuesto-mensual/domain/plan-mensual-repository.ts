@@ -13,6 +13,12 @@ export interface PlanMensualRepository {
   actualizar(plan: PlanMensual): Promise<void>;
 }
 
+export interface ConfiguracionTarjetaRepository {
+  obtenerDiaDeCorte(): Promise<number>;
+  /** Guarda el día y las nuevas fechas de corte de los meses, todo o nada. */
+  guardarDiaDeCorte(dia: number, cortes: { mesId: string; fechaCorte: FechaISO }[]): Promise<void>;
+}
+
 export interface PendienteRepository {
   listarPorMes(mesId: string): Promise<Pendiente[]>;
   crear(pendiente: Pendiente): Promise<void>;

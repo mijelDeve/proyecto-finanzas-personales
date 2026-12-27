@@ -4,7 +4,7 @@ import type { Reloj } from "@/shared/domain/reloj";
 import type { Movimiento } from "@/movimientos/domain/movimiento";
 import type { ListarMovimientos } from "@/movimientos/application/gestionar-movimientos";
 import type { MesCalculado } from "@/presupuesto-mensual/application/calcular-mes";
-import type { ListarMeses, ObtenerMesActual } from "@/presupuesto-mensual/application/gestionar-meses";
+import { elegirMesActual, type ListarMeses } from "@/presupuesto-mensual/application/gestionar-meses";
 import type { ObtenerPlanMudanza } from "@/plan-mudanza/application/gestionar-plan-mudanza";
 import type { PlanDeAhorro } from "@/plan-mudanza/domain/plan-mudanza";
 
@@ -29,7 +29,6 @@ export interface Tablero {
 /** El "mensaje diario" (parte C) convertido en pantalla de inicio. */
 export class ObtenerTablero {
   constructor(
-    private readonly mesActual: ObtenerMesActual,
     private readonly listarMeses: ListarMeses,
     private readonly movimientos: ListarMovimientos,
     private readonly mudanza: ObtenerPlanMudanza,
@@ -39,14 +38,14 @@ export class ObtenerTablero {
   async ejecutar(): Promise<Tablero> {
     const hoy = this.reloj.hoy();
     const ayer = sumarDias(hoy, -1);
-    const [mes, meses, ultimos, delPeriodo, vistaMudanza] = await Promise.all([
-      this.mesActual.ejecutar(),
+    const [meses, ultimos, delPeriodo, vistaMudanza] = await Promise.all([
       this.listarMeses.ejecutar(),
       this.movimientos.ejecutar({ limite: 6 }),
       this.movimientos.ejecutar({ desde: sumarDias(hoy, -45), hasta: hoy }),
       this.mudanza.ejecutar(),
     ]);
 
+    const mes = elegirMesActual(meses, hoy);
     const gastadoAyer = sumar(delPeriodo.filter((m) => m.fecha === ayer && m.cuentaParaPresupuesto).map((m) => m.monto));
     const alertas: Alerta[] = [];
 
@@ -64,15 +63,13 @@ export class ObtenerTablero {
           detalle: `Es más del doble de lo que puedes por día (S/ ${resultado.puedesGastarPorDia.toFixed(2)}).`,
         });
       }
-      if (plan.tarjeta.fechaCorte) {
-        const faltan = diasEntre(hoy, plan.tarjeta.fechaCorte);
-        if (faltan >= 0 && faltan <= 3) {
-          alertas.push({
-            nivel: "atencion",
-            titulo: faltan === 0 ? "Hoy es el corte de la tarjeta" : `El corte de la tarjeta es en ${faltan} ${faltan === 1 ? "día" : "días"}`,
-            detalle: `Total a la fecha: S/ ${resultado.tarjeta.total.toFixed(2)}.`,
-          });
-        }
+      const faltan = diasEntre(hoy, mes.ciclo.hasta);
+      if (faltan >= 0 && faltan <= 3) {
+        alertas.push({
+          nivel: "atencion",
+          titulo: faltan === 0 ? "Hoy es el corte de la tarjeta" : `El corte de la tarjeta es en ${faltan} ${faltan === 1 ? "día" : "días"}`,
+          detalle: `Total a la fecha: S/ ${resultado.tarjeta.total.toFixed(2)}.`,
+        });
       }
       const recientesFijos = enPeriodo.filter((m) => m.nota.startsWith("Pago fijo") && m.fecha >= sumarDias(hoy, -2));
       for (const m of recientesFijos) {
@@ -95,11 +92,11 @@ export class ObtenerTablero {
       }
       const indice = meses.findIndex((m) => m.plan.id === plan.id);
       const anterior = indice > 0 ? meses[indice - 1] : null;
-      if (anterior && anterior.resultado.teSobraria < 0 && plan.deudaAnterior === 0) {
+      if (anterior && !resultado.deudaEsManual && resultado.deudaAnterior > 0) {
         alertas.push({
           nivel: "atencion",
           titulo: `${anterior.plan.nombre} terminó en negativo`,
-          detalle: `Anota S/ ${(-anterior.resultado.teSobraria).toFixed(2)} como deuda del mes anterior.`,
+          detalle: `S/ ${resultado.deudaAnterior.toFixed(2)} pasan como deuda a ${plan.nombre}. Ya están restados.`,
         });
       }
     }

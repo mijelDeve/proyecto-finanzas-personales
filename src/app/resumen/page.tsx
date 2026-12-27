@@ -6,7 +6,7 @@ import { Encabezado } from "@/shared/ui/encabezado";
 import { ChipEstado } from "@/presupuesto-mensual/ui/chip-estado";
 import { BarrasCategoria } from "@/resumen/ui/barras-categoria";
 import { GraficoAhorro } from "@/resumen/ui/grafico-ahorro";
-import { FILAS, StatusMensualTarjetas } from "@/resumen/ui/status-mensual";
+import { FILAS, StatusMensualTarjetas, totalDeFila } from "@/resumen/ui/status-mensual";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Resumen" };
@@ -63,7 +63,9 @@ export default async function PaginaResumen() {
               </tr>
             </thead>
             <tbody className="divide-y divide-linea border-t border-linea">
-              {FILAS.map((f) => (
+              {FILAS.map((f) => {
+                const total = totalDeFila(resumen.total, f.campo);
+                return (
                 <tr key={f.campo} className={f.fuerte ? "font-semibold" : ""}>
                   <th scope="row" className={`sticky left-0 bg-superficie px-5 py-3 text-left ${f.fuerte ? "" : "font-normal text-tinta-2"}`}>{f.etiqueta}</th>
                   {resumen.columnas.map((col) => (
@@ -72,10 +74,21 @@ export default async function PaginaResumen() {
                     </td>
                   ))}
                   <td className="cifra px-5 py-3 text-right">
-                    {f.fuerte ? <span className="resaltado">{formatearSoles(resumen.total[f.campo])}</span> : formatearSoles(resumen.total[f.campo])}
+                    {total === null ? "" : f.fuerte ? <span className="resaltado">{formatearSoles(total)}</span> : formatearSoles(total)}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
+              <tr>
+                <th scope="row" className="sticky left-0 bg-superficie px-5 py-3 text-left font-normal text-tinta-2">
+                  Deuda de la tarjeta
+                  <span className="block text-[11.5px] text-tinta-3">al corte, no se resta en “Te sobra”</span>
+                </th>
+                {resumen.columnas.map((col) => (
+                  <td key={col.slug} className="cifra px-3 py-3 text-right">{formatearSoles(col.deudaTarjeta)}</td>
+                ))}
+                <td className="px-5 py-3" />
+              </tr>
               <tr>
                 <th scope="row" className="sticky left-0 bg-superficie px-5 py-3 text-left font-normal text-tinta-2">Plata real que juntas</th>
                 {resumen.columnas.map((col) => (
