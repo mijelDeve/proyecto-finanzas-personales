@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarRange, Home, Plane, ReceiptText, ChartColumn } from "lucide-react";
+import { SelectorSistemas } from "./selector-sistemas";
 
 const ENLACES = [
   { href: "/", etiqueta: "Inicio", Icono: Home },
@@ -37,6 +38,7 @@ export function Navegacion() {
               {etiqueta}
             </Link>
           ))}
+          <SelectorSistemas className="ml-auto" />
         </nav>
       </header>
 

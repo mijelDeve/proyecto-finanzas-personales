@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SelectorSistemas } from "./selector-sistemas";
 
 interface Props {
   titulo: string;
@@ -13,7 +14,11 @@ export function Encabezado({ titulo, subtitulo, accion }: Props) {
         <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] md:text-[34px]">{titulo}</h1>
         {subtitulo && <p className="mt-1 text-[15px] text-tinta-2">{subtitulo}</p>}
       </div>
-      {accion && <div className="shrink-0">{accion}</div>}
+      <div className="flex shrink-0 items-center gap-1">
+        {accion}
+        {/* En escritorio está en la barra superior */}
+        <SelectorSistemas className="-mr-2 md:hidden" />
+      </div>
     </div>
   );
 }
